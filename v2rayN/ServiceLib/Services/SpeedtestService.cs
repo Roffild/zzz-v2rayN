@@ -461,7 +461,7 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
                 var delay = await DoRealPing(it, completedIds, innerCt);
                 if (blSpeedTest)
                 {
-                    if (delay > 0)
+                    if (delay > -42) // MY: all test
                     {
                         await DoSpeedTest(it, completedIds, innerCt);
                     }
@@ -552,12 +552,13 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
         };
         await downloadHandle.DownloadDataAsync(url, async (success, msg) =>
         {
-            decimal.TryParse(msg, out var dec);
-            if (dec > 0)
+            long lastPing = 0; // MY: all test
+            if (decimal.TryParse(msg, out var dec)) // MY: all test
             {
                 ProfileExManager.Instance.SetTestSpeed(it.IndexId, dec);
+                lastPing = ProfileExManager.Instance.SetTestLastPing(it.IndexId, 42); // MY: all test
             }
-            await UpdateFunc(it.IndexId, "", msg);
+            await UpdateFunc(it.IndexId, "", msg, lastPing); // MY: all test
         }, linkedCt);
         completedIds.TryAdd(it.IndexId, 0);
     }
