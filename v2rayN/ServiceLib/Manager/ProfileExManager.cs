@@ -96,7 +96,8 @@ public class ProfileExManager
             Speed = 0,
             LastPing = 0,
             Sort = 0,
-            Message = string.Empty
+            Message = string.Empty,
+            IpInfo = string.Empty,
         };
         _dicProfileEx[indexId] = profileEx;
         IndexIdEnqueue(indexId);
@@ -203,5 +204,27 @@ public class ProfileExManager
     public int GetMaxSort()
     {
         return _maxSort;
+    }
+
+    public void CloneServerTestItem(string indexId, string toIndexId)
+    {
+        if (toIndexId.IsNullOrEmpty() || indexId == toIndexId)
+        {
+            return;
+        }
+
+        var profileEx = GetProfileExItem(indexId);
+        _dicProfileEx[toIndexId] = new ProfileExItem()
+        {
+            IndexId = toIndexId,
+            Delay = profileEx.Delay,
+            Speed = profileEx.Speed,
+            LastPing = profileEx.LastPing,
+            Sort = profileEx.Sort,
+            Message = profileEx.Message,
+            IpInfo = profileEx.IpInfo,
+        };
+        IndexIdEnqueue(indexId);
+        IndexIdEnqueue(toIndexId);
     }
 }

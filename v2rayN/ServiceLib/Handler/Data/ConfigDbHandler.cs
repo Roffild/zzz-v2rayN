@@ -2000,6 +2000,7 @@ public static class ConfigDbHandler
                 var existItem = FindMatchedProfileItem(lstOriSub, item);
                 if (existItem != null)
                 {
+                    ProfileExManager.Instance.CloneServerTestItem(existItem.IndexId, item.IndexId);
                     await StatisticsManager.Instance.CloneServerStatItem(existItem.IndexId, item.IndexId);
                 }
             }
